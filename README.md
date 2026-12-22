@@ -83,3 +83,5 @@ content change here uses it — never content-first.
 ## License
 
 MIT — see [LICENSE](LICENSE).
+
+<!-- Content changes merge here and redeploy simplearch.live. -->
