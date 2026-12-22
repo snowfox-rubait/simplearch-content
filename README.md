@@ -43,9 +43,15 @@ simplearch.live, so `main` here is production content: keep it valid.
    ```
 
    It checks that every category parses, has the required keys, category
-   and package ids are unique, filenames match `NN-<id>.json`, and every
-   local file the guide references actually exists. CI runs the same
-   check on every PR.
+   and package ids are unique, no software is listed twice (duplicate
+   package name, software name, or website/repo URL), filenames match
+   `NN-<id>.json`, and every local file the guide references actually
+   exists. CI runs the same check on every PR.
+
+Not ready to open a PR? Use the issue forms instead — **Add software**,
+**Edit entry**, or **Request removal** — one operation per submission.
+New categories are maintainer design; propose one in an issue rather
+than adding it directly.
 4. Open a PR. Once merged, the site rebuilds and redeploys automatically.
 
 ## Guide screenshots
