@@ -1,0 +1,31 @@
+name: Notify website repo to redeploy
+
+# Content is consumed at build time by snowfox-rubait/simplearch.
+# A merge here must rebuild simplearch.live, so dispatch to that repo.
+# Requires secret SIMPLEARCH_DISPATCH_TOKEN: a fine-grained PAT scoped
+# to snowfox-rubait/simplearch only (Contents: read/write is enough for
+# repository_dispatch). Without it this step warns and skips; the site
+# then picks the change up on its next deploy for any other reason.
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch content-updated to simplearch
+        env:
+          DISPATCH_TOKEN: ${{ secrets.SIMPLEARCH_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$DISPATCH_TOKEN" ]; then
+            echo "::warning::SIMPLEARCH_DISPATCH_TOKEN secret not set; skipping redeploy dispatch."
+            exit 0
+          fi
+          curl -sf -X POST \
+            -H "Authorization: Bearer $DISPATCH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/snowfox-rubait/simplearch/dispatches \
+            -d '{"event_type":"content-updated"}'
+          echo "Dispatched content-updated to snowfox-rubait/simplearch."
