@@ -20,6 +20,15 @@
   "websiteUrl": "https://example.org",
   "githubUrl": "https://github.com/example/example-tool",
   "targetConfigPath": "~/.config/example-tool/config.toml",
+  "services": [
+    "example-tool"
+  ],
+  "userServices": [
+    "example-tool-agent"
+  ],
+  "envVars": {
+    "EXAMPLE_TOOL_HOME": "~/.config/example-tool"
+  },
   "hardwareRequirements": {
     "ancient_hardware_friendly": true,
     "gpu_compositing_required": false
