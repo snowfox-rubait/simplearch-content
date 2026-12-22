@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Website / selector / generated-script bug
+    url: https://github.com/snowfox-rubait/simplearch/issues
+    about: Bugs in the selector UI, generated script, or script delivery belong in the website repo, not here.
+  - name: SimpleArch live site
+    url: https://simplearch.live
+    about: Check whether the issue still reproduces on the live site before filing.
