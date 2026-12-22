@@ -1,0 +1,54 @@
+name: Edit entry
+description: Correct or improve an existing catalog entry
+title: "[Edit]: "
+labels: ["content"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One operation per submission: this form is for **editing** one
+        existing entry. To add software use "Add software"; to remove an
+        entry use "Request removal".
+  - type: input
+    id: entry
+    attributes:
+      label: Entry
+      description: Package id or name, and its category if you know it (e.g. hyprland in 06-compositor-wm).
+    validations:
+      required: true
+  - type: input
+    id: fields
+    attributes:
+      label: Field(s) to change
+      description: e.g. description, pros, cons, websiteUrl, packageName, services
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current value(s)
+      description: What the catalog says now (copy it if you can).
+    validations:
+      required: true
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Proposed value(s)
+      description: What it should say instead — the diff a maintainer would apply.
+    validations:
+      required: true
+  - type: textarea
+    id: justification
+    attributes:
+      label: Justification / source
+      description: Why this change is correct, with a link to the source (upstream docs, Arch/AUR page, release notes).
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: Any media I linked is my own work or licensed for reuse, with attribution noted
+          required: true
+        - label: I am willing to open a PR for this (see CONTRIBUTING.md)

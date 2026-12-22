@@ -1,0 +1,165 @@
+name: Add software
+description: Propose a new software entry for an existing catalog category
+title: "[Add]: "
+labels: ["enhancement", "content"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for contributing. One operation per submission: this form is
+        for **adding** one software entry to an **existing** category.
+        To change an existing entry use "Edit entry"; to remove one use
+        "Request removal". New categories are maintainer design (they carry
+        phase, selection type and script-generation semantics) — propose
+        one in a regular issue/discussion instead of this form.
+        See `package-template/` for the entry format if you want to open
+        the PR yourself.
+  - type: input
+    id: name
+    attributes:
+      label: Software name
+      description: The software's official/common name.
+      placeholder: e.g. Hyprland
+    validations:
+      required: true
+  - type: input
+    id: package-name
+    attributes:
+      label: Package name
+      description: Exact Arch repository or AUR package identifier (as pacman/paru would install it).
+      placeholder: e.g. hyprland
+    validations:
+      required: true
+  - type: dropdown
+    id: source
+    attributes:
+      label: Package source
+      options:
+        - Arch repository (pacman)
+        - AUR
+        - Other (explain in Additional context)
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Existing category
+      description: Pick the category this belongs in. If none fits, pick the last option and explain — do not invent a category here.
+      options:
+        - 01-installation-mode
+        - 02-gpu-driver
+        - 03-display-protocol
+        - 04-desktop-architecture
+        - 05-desktop-environment
+        - 06-compositor-wm
+        - 07-display-manager
+        - 08-aur-helper
+        - 09-status-bar
+        - 10-launcher
+        - 11-notification
+        - 12-osd
+        - 13-wallpaper
+        - 14-idle-lock
+        - 15-clipboard
+        - 16-color-picker
+        - 17-screenshot
+        - 18-screen-recorder
+        - 19-polkit
+        - 20-portal
+        - 21-theming-tools
+        - 22-icons-cursors
+        - 23-fonts
+        - 24-audio-stack
+        - 25-network
+        - 26-bluetooth
+        - 27-brightness
+        - 28-power
+        - 29-browser
+        - 30-terminal
+        - 31-file-manager-gui
+        - 32-file-manager-tui
+        - 33-media-viewer
+        - 34-documents-notes
+        - 35-file-transfer
+        - 36-cli-modern
+        - 37-git-tools
+        - 38-containers
+        - 39-dev-runtimes
+        - 40-disk-tools
+        - 41-firewall
+        - 42-ime
+        - None fits — needs maintainer discussion
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Short description
+      description: One or two sentences — what it is and who it is for. This is the selector card text.
+    validations:
+      required: true
+  - type: input
+    id: source-link
+    attributes:
+      label: Source link
+      description: At least one relevant source — upstream website, repository, Arch package page or AUR page.
+      placeholder: https://…
+    validations:
+      required: true
+  - type: textarea
+    id: more-links
+    attributes:
+      label: More links (optional)
+      description: Website, GitHub, Codeberg, GitLab, Arch repository, AUR, documentation — any upstream locations, one per line.
+  - type: textarea
+    id: pros
+    attributes:
+      label: Pros (optional)
+      description: Honest advantages, one per line.
+  - type: textarea
+    id: cons
+    attributes:
+      label: Cons (optional)
+      description: Honest disadvantages/limitations, one per line. Entries with no cons get extra scrutiny.
+  - type: textarea
+    id: media
+    attributes:
+      label: Screenshot / icon (optional, encouraged)
+      description: >
+        Link a screenshot (or drag one into this issue after submitting).
+        Screenshots and icons are encouraged but never required. Only
+        submit media you made or that is licensed for reuse, and say who
+        to credit. SVG icons are sanitised before use; a link to the
+        upstream icon is preferable to an uploaded copy.
+  - type: textarea
+    id: videos
+    attributes:
+      label: Videos (optional)
+      description: Up to 3 YouTube or Vimeo links only. Other video hosts / direct files are not accepted.
+  - type: input
+    id: goes-well-with
+    attributes:
+      label: Goes well with (optional)
+      description: Catalog entries this combines well with, if any.
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies / setup notes (optional)
+      description: Required or optional dependencies, services to enable, environment variables, config paths — anything the generated script should know.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Existing catalog entries that partly cover this, and why they are not enough.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched the existing catalog (categories/) and this software/package is not already listed
+          required: true
+        - label: The package exists under this exact name in the Arch repositories or AUR
+          required: true
+        - label: Any media I linked is my own work or licensed for reuse, with attribution noted above
+          required: true
+        - label: I am willing to open a PR for this (see CONTRIBUTING.md and package-template/)

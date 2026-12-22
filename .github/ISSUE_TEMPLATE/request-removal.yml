@@ -1,0 +1,57 @@
+name: Request removal
+description: Ask for a catalog entry to be removed or marked outdated
+title: "[Remove]: "
+labels: ["content"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        One operation per submission: this form is for **removing** (or
+        marking outdated) one existing entry. Removal is reviewed, never
+        automatic — unmaintained software can still be useful to people
+        with existing installations, so marking an entry outdated/abandoned
+        is sometimes the right outcome instead of deleting it.
+  - type: input
+    id: entry
+    attributes:
+      label: Entry
+      description: Package id or name, and its category if you know it.
+    validations:
+      required: true
+  - type: dropdown
+    id: reason
+    attributes:
+      label: Reason
+      options:
+        - Outdated software entry
+        - Abandoned upstream project
+        - Orphaned AUR package
+        - Software no longer available
+        - Duplicate entry
+        - Incorrect or misleading information
+        - Broken or invalid references
+        - Other (explanation required below)
+    validations:
+      required: true
+  - type: textarea
+    id: explanation
+    attributes:
+      label: Explanation
+      description: Evidence for the reason above, with links (upstream repo state, AUR page, Arch package search).
+    validations:
+      required: true
+  - type: dropdown
+    id: outcome
+    attributes:
+      label: Preferred outcome
+      options:
+        - Delete the entry
+        - Mark it outdated/abandoned but keep it listed
+        - No preference — maintainer's call
+    validations:
+      required: true
+  - type: input
+    id: replacement
+    attributes:
+      label: Replacement (optional)
+      description: If users should migrate to something else, name it.

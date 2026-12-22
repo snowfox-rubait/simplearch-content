@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Validate SimpleArch content: category JSON shape + guide references.
+"""Validate SimpleArch content: category JSON shape, duplicate
+detection across the catalog, and guide references.
 
 Standalone (stdlib only) so content PRs are gated without the website
 repo. The website build re-validates by compiling the catalog; this
@@ -22,6 +23,16 @@ REQUIRED_PACKAGE_KEYS = {"id", "name", "packageName", "source", "description"}
 FILENAME_RE = re.compile(r"^(\d{2})-([a-z0-9-]+)\.json$")
 REF_RE = re.compile(r"""(?:src|href)\s*=\s*["']([^"']+)["']""")
 
+# Duplicate detection: the same software must not enter the catalog
+# twice under different ids/categories. No legitimate duplicates exist
+# today; if one ever does (e.g. same package offered for two genuinely
+# different purposes), add its packageName/name/url here with a comment
+# explaining why, instead of weakening the checks.
+ALLOWED_DUPLICATE_PACKAGE_NAMES = set()
+ALLOWED_DUPLICATE_NAMES = set()
+ALLOWED_DUPLICATE_URLS = set()
+URL_KEYS = ("websiteUrl", "githubUrl")
+
 errors = []
 
 
@@ -35,6 +46,9 @@ def validate_categories():
         err("categories/: no category JSON files found")
         return 0, 0
     seen_ids = {}
+    seen_package_names = {}
+    seen_names = {}
+    seen_urls = {}
     total_packages = 0
     for f in files:
         m = FILENAME_RE.match(f.name)
@@ -70,6 +84,29 @@ def validate_categories():
             if pkg["id"] in pkg_ids:
                 err(f"{f.name}: duplicate package id {pkg['id']!r}")
             pkg_ids.add(pkg["id"])
+            where = f"{f.name}: package {pkg['id']!r}"
+            pname = pkg["packageName"]
+            if pname in seen_package_names and \
+                    pname not in ALLOWED_DUPLICATE_PACKAGE_NAMES:
+                err(f"{where}: duplicate packageName {pname!r} "
+                    f"(also {seen_package_names[pname]})")
+            seen_package_names.setdefault(pname, where)
+            norm_name = re.sub(r"[^a-z0-9]", "", pkg["name"].lower())
+            if norm_name in seen_names and \
+                    norm_name not in ALLOWED_DUPLICATE_NAMES:
+                err(f"{where}: duplicate software name {pkg['name']!r} "
+                    f"(also {seen_names[norm_name]})")
+            seen_names.setdefault(norm_name, where)
+            for key in URL_KEYS:
+                url = pkg.get(key)
+                if not url:
+                    continue
+                norm_url = url.strip().lower().rstrip("/")
+                if norm_url in seen_urls and \
+                        norm_url not in ALLOWED_DUPLICATE_URLS:
+                    err(f"{where}: duplicate {key} {url!r} "
+                        f"(also {seen_urls[norm_url]})")
+                seen_urls.setdefault(norm_url, where)
     return len(files), total_packages
 
 

@@ -44,6 +44,12 @@ website code here.
 
 ## Reporting / requesting
 
-- Package or category requests: open an issue here (template provided).
+- Add / edit / remove a catalog entry: use the issue forms here
+  (**Add software**, **Edit entry**, **Request removal**) — one
+  operation per submission. Screenshots/icons are encouraged, never
+  required; only submit media you made or that is licensed for reuse.
+- New category proposals: open an issue describing the need. Categories
+  carry phase/selection/script semantics, so they are maintainer
+  design, not direct additions.
 - Website bugs (selector, generated script, delivery): open them in
   [simplearch](https://github.com/snowfox-rubait/simplearch/issues).
