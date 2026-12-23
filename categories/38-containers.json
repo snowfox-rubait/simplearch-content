@@ -17,7 +17,7 @@
     {
       "id": "docker-stack",
       "name": "Docker + Docker Compose (Recommended Engine)",
-      "packageName": "docker",
+      "packageName": "docker docker-compose",
       "source": "repo",
       "description": "Industry-standard containerization platform with multi-container Docker Compose orchestration.",
       "pros": [

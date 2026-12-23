@@ -17,7 +17,7 @@
     {
       "id": "pipewire-wireplumber",
       "name": "PipeWire + WirePlumber (Recommended Core)",
-      "packageName": "pipewire",
+      "packageName": "pipewire pipewire-pulse pipewire-alsa wireplumber",
       "source": "repo",
       "description": "Modern multimedia daemon with ALSA, PulseAudio, and JACK compatibility layers, managed by WirePlumber policy engine.",
       "pros": [

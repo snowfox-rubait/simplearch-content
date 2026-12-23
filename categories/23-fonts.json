@@ -42,7 +42,7 @@
     {
       "id": "noto-fonts-bundle",
       "name": "Google Noto Fonts + CJK + Emoji (Recommended)",
-      "packageName": "noto-fonts",
+      "packageName": "noto-fonts noto-fonts-cjk noto-fonts-emoji",
       "source": "repo",
       "description": "Google's universal typographic system. Includes standard typefaces, full Asian character coverage (CJK), and color emoji support.",
       "pros": [

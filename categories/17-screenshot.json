@@ -17,7 +17,7 @@
     {
       "id": "satty-grim-slurp",
       "name": "satty + grim + slurp (Recommended)",
-      "packageName": "satty",
+      "packageName": "satty grim slurp",
       "source": "repo",
       "description": "Modern screenshot annotation tool built with GTK4 and libadwaita. grim captures pixels, slurp selects screen area, satty provides instant arrows, text, and blur markup.",
       "pros": [

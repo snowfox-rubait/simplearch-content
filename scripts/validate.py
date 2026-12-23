@@ -33,6 +33,19 @@ ALLOWED_DUPLICATE_NAMES = set()
 ALLOWED_DUPLICATE_URLS = set()
 URL_KEYS = ("websiteUrl", "githubUrl")
 
+# Bundle guard: an entry named as a bundle ("X + Y") must install all
+# of it, i.e. packageName must be space-separated multi-token (the
+# script engine splits on whitespace). Single-token bundles silently
+# installed only X (found 2026-12-23). Allowlisted: mixed repo+AUR
+# bundles the single-source schema cannot express yet, pending a
+# maintainer decision; and the Mode 2 selector concept, not a package.
+ALLOWED_SINGLE_TOKEN_BUNDLES = {
+    "swaylock-effects",  # swayidle (repo) + swaylock-effects-git (AUR)
+    "podman",            # podman (repo) + podman-desktop (AUR)
+    "greetd-tuigreet",   # greetd (repo) + tuigreet (AUR greetd-tuigreet-git only)
+    "mode-2-minimal-recommended",  # selector concept, not installable
+}
+
 errors = []
 
 
@@ -91,6 +104,10 @@ def validate_categories():
                 err(f"{where}: duplicate packageName {pname!r} "
                     f"(also {seen_package_names[pname]})")
             seen_package_names.setdefault(pname, where)
+            if " + " in pkg["name"] and len(pname.split()) < 2 and \
+                    pkg["id"] not in ALLOWED_SINGLE_TOKEN_BUNDLES:
+                err(f"{where}: bundle name {pkg['name']!r} but single-token "
+                    f"packageName {pname!r} installs only the first package")
             norm_name = re.sub(r"[^a-z0-9]", "", pkg["name"].lower())
             if norm_name in seen_names and \
                     norm_name not in ALLOWED_DUPLICATE_NAMES:

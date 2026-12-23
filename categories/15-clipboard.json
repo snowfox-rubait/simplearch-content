@@ -17,7 +17,7 @@
     {
       "id": "cliphist",
       "name": "cliphist + wl-clipboard (Recommended)",
-      "packageName": "cliphist",
+      "packageName": "cliphist wl-clipboard",
       "source": "repo",
       "description": "Wayland clipboard manager that stores text, images, and binary clips. Integrates seamlessly into Walker or Rofi fuzzy launchers.",
       "pros": [
