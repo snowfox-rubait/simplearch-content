@@ -75,6 +75,7 @@ If nothing fits, say so in your issue or PR. A new category is a new `NN-<id>.js
 | `name` | yes | Display name on the card. |
 | `packageName` | yes | Exact pacman/AUR package name. Several packages go in one string, separated by spaces (`"pipewire pipewire-pulse wireplumber"`). |
 | `source` | yes | `"repo"` (official Arch repos, installed with pacman) or `"aur"` (installed with the AUR helper). |
+| `extraPackages` | no | Bundle packages whose source differs from `packageName`/`source`: `[{ "name": "podman-desktop", "source": "aur" }]`. Only for mixed repo+AUR bundles; same-source bundles just list several names in `packageName`. Delete the field if unused. |
 | `description` | yes | One or two sentences. |
 | `pros` / `cons` | recommended | Short strings: 2–4 pros, 1–3 honest cons. Every current entry has both. |
 | `stabilityScore` | recommended | Integer from 1 to 10 (release maturity, upstream stability). |

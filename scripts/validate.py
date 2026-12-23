@@ -34,17 +34,15 @@ ALLOWED_DUPLICATE_URLS = set()
 URL_KEYS = ("websiteUrl", "githubUrl")
 
 # Bundle guard: an entry named as a bundle ("X + Y") must install all
-# of it, i.e. packageName must be space-separated multi-token (the
-# script engine splits on whitespace). Single-token bundles silently
-# installed only X (found 2026-12-23). Allowlisted: mixed repo+AUR
-# bundles the single-source schema cannot express yet, pending a
-# maintainer decision; and the Mode 2 selector concept, not a package.
+# of it. Tokens come from packageName (space-separated, all from
+# `source`) plus extraPackages (per-token source for mixed repo+AUR
+# bundles, schema added 2026-12-23). Single-token bundles silently
+# installed only X (found 2026-12-23). Allowlisted: the Mode 2
+# selector concept, not a package.
 ALLOWED_SINGLE_TOKEN_BUNDLES = {
-    "swaylock-effects",  # swayidle (repo) + swaylock-effects-git (AUR)
-    "podman",            # podman (repo) + podman-desktop (AUR)
-    "greetd-tuigreet",   # greetd (repo) + tuigreet (AUR greetd-tuigreet-git only)
     "mode-2-minimal-recommended",  # selector concept, not installable
 }
+PACKAGE_NAME_RE = re.compile(r"^[a-z0-9][a-z0-9@._+-]*$")
 
 errors = []
 
@@ -104,10 +102,32 @@ def validate_categories():
                 err(f"{where}: duplicate packageName {pname!r} "
                     f"(also {seen_package_names[pname]})")
             seen_package_names.setdefault(pname, where)
-            if " + " in pkg["name"] and len(pname.split()) < 2 and \
+            extra_tokens = []
+            extras = pkg.get("extraPackages")
+            if extras is not None:
+                if not isinstance(extras, list) or not extras:
+                    err(f"{where}: extraPackages must be a non-empty array "
+                        f"of {{name, source}} objects")
+                else:
+                    for extra in extras:
+                        if not isinstance(extra, dict) or \
+                                set(extra) != {"name", "source"} or \
+                                not isinstance(extra["name"], str) or \
+                                not PACKAGE_NAME_RE.match(extra["name"]) or \
+                                extra["source"] not in ("repo", "aur"):
+                            err(f"{where}: invalid extraPackages entry "
+                                f"{extra!r} (want {{name, source: repo|aur}})")
+                        else:
+                            extra_tokens.append(extra["name"])
+                    if len(set(extra_tokens)) != len(extra_tokens) or \
+                            set(extra_tokens) & set(pname.split()):
+                        err(f"{where}: extraPackages duplicates a package "
+                            f"already in packageName/extraPackages")
+            if " + " in pkg["name"] and \
+                    len(pname.split()) + len(extra_tokens) < 2 and \
                     pkg["id"] not in ALLOWED_SINGLE_TOKEN_BUNDLES:
-                err(f"{where}: bundle name {pkg['name']!r} but single-token "
-                    f"packageName {pname!r} installs only the first package")
+                err(f"{where}: bundle name {pkg['name']!r} but only "
+                    f"{pname!r} installs; the rest of the bundle is missing")
             norm_name = re.sub(r"[^a-z0-9]", "", pkg["name"].lower())
             if norm_name in seen_names and \
                     norm_name not in ALLOWED_DUPLICATE_NAMES:

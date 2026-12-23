@@ -19,6 +19,9 @@
       "name": "greetd + tuigreet (Recommended)",
       "packageName": "greetd",
       "source": "repo",
+      "extraPackages": [
+        { "name": "greetd-tuigreet-git", "source": "aur" }
+      ],
       "description": "Extremely lightweight, minimal login daemon paired with a fast Rust-based TUI console greeter.",
       "pros": [
         "Instantaneous boot time",
