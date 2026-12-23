@@ -3,6 +3,9 @@
   "name": "Example Tool",
   "packageName": "example-tool",
   "source": "repo",
+  "extraPackages": [
+    { "name": "example-tool-extras-git", "source": "aur" }
+  ],
   "description": "One or two sentences on what this tool does and why someone would pick it for a daily driver.",
   "pros": [
     "Lightweight and fast to start",

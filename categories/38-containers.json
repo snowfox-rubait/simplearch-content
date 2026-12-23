@@ -65,7 +65,7 @@
     {
       "id": "podman",
       "name": "Podman + Podman Desktop",
-      "packageName": "podman",
+      "packageName": "podman podman-desktop",
       "source": "repo",
       "description": "Daemonless, rootless container engine with full Docker command line compatibility.",
       "pros": [

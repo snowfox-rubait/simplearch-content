@@ -51,6 +51,9 @@
       "name": "swayidle + swaylock-effects",
       "packageName": "swaylock-effects-git",
       "source": "aur",
+      "extraPackages": [
+        { "name": "swayidle", "source": "repo" }
+      ],
       "description": "Classic Swaylock fork with added desktop screenshot blurring, fade-in animations, and grace periods.",
       "pros": [
         "Extremely battle-tested",
