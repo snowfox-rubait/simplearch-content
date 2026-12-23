@@ -17,7 +17,7 @@
     {
       "id": "ufw-gufw",
       "name": "UFW + Gufw (Recommended)",
-      "packageName": "ufw",
+      "packageName": "ufw gufw",
       "source": "repo",
       "description": "Uncomplicated Firewall with easy command line syntax and graphical GTK management frontend.",
       "pros": [

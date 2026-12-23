@@ -17,7 +17,7 @@
     {
       "id": "blueman",
       "name": "bluez + blueman (Recommended)",
-      "packageName": "blueman",
+      "packageName": "bluez blueman",
       "source": "repo",
       "description": "Full-featured GTK Bluetooth manager and tray applet. Seamless pairing for wireless headphones, keyboards, and mice.",
       "pros": [

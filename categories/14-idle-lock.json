@@ -22,7 +22,7 @@
     {
       "id": "hyprlock-idle",
       "name": "hypridle + hyprlock (Recommended)",
-      "packageName": "hyprlock",
+      "packageName": "hypridle hyprlock",
       "source": "repo",
       "description": "Modern, GPU-accelerated lockscreen with Kawase background blur, dynamic time widgets, and fast input handling, paired with hypridle daemon.",
       "pros": [

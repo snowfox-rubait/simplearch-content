@@ -17,7 +17,7 @@
     {
       "id": "fcitx5",
       "name": "fcitx5 + fcitx5-config-qt (Recommended)",
-      "packageName": "fcitx5",
+      "packageName": "fcitx5 fcitx5-configtool",
       "source": "repo",
       "description": "Next-generation lightweight input method framework with native Wayland protocol support and Qt config GUI.",
       "pros": [

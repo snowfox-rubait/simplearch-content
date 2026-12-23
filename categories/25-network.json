@@ -17,7 +17,7 @@
     {
       "id": "networkmanager",
       "name": "NetworkManager + nm-applet (Recommended)",
-      "packageName": "networkmanager",
+      "packageName": "networkmanager network-manager-applet",
       "source": "repo",
       "description": "The universal network management suite for Linux desktops with tray applet and nmcli command line tool.",
       "pros": [

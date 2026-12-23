@@ -42,7 +42,7 @@
     {
       "id": "qt6ct-kvantum",
       "name": "qt6ct + kvantum (Recommended)",
-      "packageName": "qt6ct",
+      "packageName": "qt6ct kvantum",
       "source": "repo",
       "description": "Qt6 configuration tool paired with Kvantum SVG theme engine to give Qt applications unified dark themes.",
       "pros": [
