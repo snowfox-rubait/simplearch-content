@@ -48,10 +48,11 @@ PACKAGE_NAME_RE = re.compile(r"^[a-z0-9][a-z0-9@._+-]*$")
 # src/types/catalog.ts): PackageItem.source, Category.selectionType and
 # Category.dependsOn.condition. The app's getActiveCategories() treats an
 # unknown condition as "always visible", so a typo here would silently
-# un-gate a category; keep this set in step with that evaluator.
-PACKAGE_SOURCES = {"repo", "aur"}
-SELECTION_TYPES = {"single", "multi"}
-DEPENDS_CONDITIONS = {"includes", "equals", "not-equals"}
+# un-gate a category; keep these in step with that evaluator. Tuples, not
+# sets: a list or object in the JSON is then reported, not a TypeError.
+PACKAGE_SOURCES = ("repo", "aur")
+SELECTION_TYPES = ("single", "multi")
+DEPENDS_CONDITIONS = ("includes", "equals", "not-equals")
 
 errors = []
 
@@ -95,7 +96,7 @@ def validate_categories():
         pkg_ids = category_packages.setdefault(data["id"], set())
         if data["selectionType"] not in SELECTION_TYPES:
             err(f"{f.name}: selectionType {data['selectionType']!r} not one "
-                f"of {sorted(SELECTION_TYPES)}")
+                f"of {list(SELECTION_TYPES)}")
         if "dependsOn" in data:
             depends.append((f.name, data["id"], data["dependsOn"]))
         if not isinstance(data["packages"], list) or not data["packages"]:
@@ -114,7 +115,7 @@ def validate_categories():
             where = f"{f.name}: package {pkg['id']!r}"
             if pkg["source"] not in PACKAGE_SOURCES:
                 err(f"{where}: source {pkg['source']!r} not one of "
-                    f"{sorted(PACKAGE_SOURCES)}")
+                    f"{list(PACKAGE_SOURCES)}")
             pname = pkg["packageName"]
             if not isinstance(pname, str) or not pname.split():
                 err(f"{where}: packageName must be a non-empty string")
@@ -187,7 +188,7 @@ def validate_depends_on(fname, cat_id, dep, category_packages):
     if target == cat_id:
         err(f"{where}: category {target!r} depends on itself")
         return
-    if target not in category_packages:
+    if not isinstance(target, str) or target not in category_packages:
         err(f"{where}: category {target!r} is not an existing category id")
         return
     if "value" in dep:
@@ -203,7 +204,7 @@ def validate_depends_on(fname, cat_id, dep, category_packages):
                         f"category {target!r}")
     if "condition" in dep and dep["condition"] not in DEPENDS_CONDITIONS:
         err(f"{where}: condition {dep['condition']!r} not one of "
-            f"{sorted(DEPENDS_CONDITIONS)}")
+            f"{list(DEPENDS_CONDITIONS)}")
 
 
 def validate_guide():
