@@ -6,10 +6,10 @@ name: Notify website repo to redeploy
 # to snowfox-rubait/simplearch only (Contents: read/write is enough for
 # repository_dispatch). Without it this step warns and skips; the site
 # then picks the change up on its next deploy for any other reason.
-
+# Superseded by the notify job in validate.yml, which waits for
+# validation. Kept as a manual fallback dispatch only.
 on:
-  push:
-    branches: [main]
+  workflow_dispatch:
 
 jobs:
   notify:
