@@ -2,7 +2,7 @@
   "id": "installation-mode",
   "name": "Installation Mode",
   "shortDesc": "Choose your setup path and archinstall profile context",
-  "detailedDesc": "Mode 2 (Minimal) is the recommended clean canvas. Mode 1 is for post-install additions on top of an existing desktop. Mode 3 replaces a DE, and Mode 4 is tailored for ancient legacy hardware.",
+  "detailedDesc": "Mode 2 (Minimal) is the recommended clean canvas. Mode 4 is tailored for ancient legacy hardware. Modes 1 and 3 were removed: they changed nothing in the generated script, and offering a promise the script does not keep is worse than not offering it.",
   "icon": "Compass",
   "phase": {
     "id": "base",
@@ -37,53 +37,14 @@
       "isOmarchyDefault": true
     },
     {
-      "id": "mode-1-desktop-postinstall",
-      "name": "Mode 1: Desktop Profile Post-Install",
-      "packageName": "desktop-postinstall",
-      "source": "repo",
-      "description": "For systems where 'Desktop' (e.g. GNOME, KDE, or Hyprland) was chosen during archinstall. SimpleArch only adds ricing enhancements, dev tools, and utilities.",
-      "pros": [
-        "Boot directly into a working desktop before running script",
-        "Preserves existing desktop settings"
-      ],
-      "cons": [
-        "May result in duplicate utilities (e.g. multiple terminals or launchers)"
-      ],
-      "stabilityScore": 9,
-      "tags": [
-        "existing-desktop",
-        "standard"
-      ]
-    },
-    {
-      "id": "mode-3-replace-existing",
-      "name": "Mode 3: Replace Existing Profile Choices",
-      "packageName": "replace-existing",
-      "source": "repo",
-      "description": "Replaces an already installed desktop profile. Deactivates conflicting display managers and deploys the selected SimpleArch stack.",
-      "pros": [
-        "Saves time compared to full disk re-partitioning and reinstallation"
-      ],
-      "cons": [
-        "Risk of leftover orphan config files",
-        "May require manual cleanup of old display managers"
-      ],
-      "stabilityScore": 7,
-      "tags": [
-        "destructive-swap",
-        "advanced"
-      ],
-      "recommended": false
-    },
-    {
       "id": "mode-4-ancient-hardware",
       "name": "Mode 4: Ancient Hardware Mode",
       "packageName": "ancient-hardware",
       "source": "repo",
-      "description": "Tailored for legacy dual-core CPUs (Core 2 Duo / Pentium), non-Vulkan iGPUs, and low RAM (<=4GB). Recommends pure X11, lz4 zram, and lightweight tools.",
+      "description": "Tailored for legacy dual-core CPUs (Core 2 Duo / Pentium), non-Vulkan iGPUs, and low RAM (<=4GB). Installs zram-generator with lz4 compression (half of RAM). It does not force X11 or lightweight picks \u2014 choose those in their own categories.",
       "pros": [
         "Smooth performance on 10-15 year old machines",
-        "Sub-200MB idle RAM footprint",
+        "lz4 zram swap sized at half of RAM",
         "Zero GPU compositing overhead"
       ],
       "cons": [

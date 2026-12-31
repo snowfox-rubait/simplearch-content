@@ -62,39 +62,19 @@
       "recommended": true
     },
     {
-      "id": "gpu-nvidia-dkms",
-      "name": "NVIDIA Proprietary (DKMS)",
-      "packageName": "nvidia-dkms nvidia-utils nvidia-settings lib32-nvidia-utils",
-      "source": "repo",
-      "description": "Official proprietary NVIDIA driver compiled via DKMS for current GeForce GTX 900+ / RTX cards. Injects Wayland environment variables.",
-      "pros": [
-        "Maximum 3D graphics, CUDA, and gaming performance",
-        "Hardware NVENC video encoding",
-        "Full DLSS support"
-      ],
-      "cons": [
-        "Requires kernel-matching rebuilds",
-        "Explicit sync setup needed on Wayland"
-      ],
-      "stabilityScore": 8,
-      "tags": [
-        "nvidia",
-        "hardware",
-        "modern-hardware"
-      ]
-    },
-    {
       "id": "gpu-nvidia-open",
-      "name": "NVIDIA Open Kernel Modules (Turing+ / RTX)",
-      "packageName": "nvidia-open-dkms nvidia-utils",
+      "name": "NVIDIA Open Kernel Modules (Turing+ / RTX 2000+)",
+      "packageName": "nvidia-open-dkms nvidia-utils nvidia-settings lib32-nvidia-utils",
       "source": "repo",
-      "description": "NVIDIA's open-source kernel modules for Turing, Ampere, Ada Lovelace, and newer GPUs (RTX 2000 series and up).",
+      "description": "NVIDIA's open-source kernel modules for Turing, Ampere, Ada Lovelace, and newer GPUs (RTX 2000 series and up). Arch no longer ships the proprietary nvidia-dkms package; it is provided by nvidia-open-dkms. GTX 10xx and older cards are not supported by this driver and need an AUR legacy driver, which SimpleArch does not install.",
       "pros": [
         "Open kernel modules integrated with Linux ecosystem",
         "Clean suspend/resume handling"
       ],
       "cons": [
-        "Not compatible with GTX 1000 series or older hardware"
+        "Not compatible with GTX 1000 series or older hardware",
+        "Requires kernel-matching rebuilds",
+        "Explicit sync setup needed on Wayland"
       ],
       "stabilityScore": 8,
       "tags": [
