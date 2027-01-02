@@ -44,6 +44,13 @@ ALLOWED_SINGLE_TOKEN_BUNDLES = {
 }
 PACKAGE_NAME_RE = re.compile(r"^[a-z0-9][a-z0-9@._+-]*$")
 
+# systemd unit names for `services` / `userServices` (#51). The app's
+# scriptEngine.ts interpolates these into `systemctl enable` lines, so a
+# shell metacharacter here would run in the user's generated script.
+# Same pattern as the app's compile-catalog.mjs; keep the two in step.
+SERVICE_NAME_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9@._-]*(\.service)?$")
+SERVICE_KEYS = ("services", "userServices")
+
 # Enum fields. These mirror the app's types (simplearch
 # src/types/catalog.ts): PackageItem.source, Category.selectionType and
 # Category.dependsOn.condition. The app's getActiveCategories() treats an
@@ -160,6 +167,22 @@ def validate_categories():
                             set(extra_tokens) & set(pname_tokens):
                         err(f"{where}: extraPackages duplicates a package "
                             f"already in packageName/extraPackages")
+            for key in SERVICE_KEYS:
+                # `key not in pkg`, not `is None`: a JSON null must fail
+                # here too, as it does in the app's compile-catalog.mjs.
+                if key not in pkg:
+                    continue
+                units = pkg[key]
+                if not isinstance(units, list) or not units:
+                    err(f"{where}: {key} must be a non-empty array of "
+                        f"systemd unit names")
+                    continue
+                for unit in units:
+                    if not isinstance(unit, str) or \
+                            not SERVICE_NAME_RE.fullmatch(unit):
+                        err(f"{where}: {key} token {unit!r} is not a valid "
+                            f"systemd unit name (want "
+                            f"{SERVICE_NAME_RE.pattern})")
             # Skipped when packageName itself is invalid: that error already
             # says what to fix, and the bundle count would only repeat it.
             name = pkg.get("name")

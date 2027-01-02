@@ -83,7 +83,7 @@ If nothing fits, say so in your issue or PR. A new category is a new `NN-<id>.js
 | `recommended` | optional | `true` puts it in the "Recommended" preset. Use it sparingly; maintainers decide. |
 | `websiteUrl`, `githubUrl` | optional | Shown as the "site" / "src" links on the card. |
 | `targetConfigPath` | optional | Where the tool's config lives, shown on the card (e.g. `~/.config/foot/foot.ini`). Display only; the generated script does not write configs. |
-| `services` / `userServices` | optional | systemd system / user units the generated script enables (e.g. `["bluetooth"]`). |
+| `services` / `userServices` | optional | systemd system / user units the generated script enables (e.g. `["bluetooth"]`). Each must be a plain unit name, `^[A-Za-z0-9][A-Za-z0-9@._-]*(\.service)?$`; `validate.py` rejects anything else. |
 | `envVars` | optional | Environment variables the script exports, as an object of strings. |
 | `hardwareRequirements` | optional | `{ "ancient_hardware_friendly": bool, "gpu_compositing_required": bool }`. |
 | `media` | optional | Preview images for the card. See step 3. |

@@ -12,6 +12,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Category JSON shape and guide references
         run: python3 scripts/validate.py
+      - name: Validator mutation tests
+        run: python3 -B scripts/test_validate.py
 
   # Dispatch redeploy only after validation passes (#49). Previously
   # notify-app.yml dispatched on the same push event without waiting,
