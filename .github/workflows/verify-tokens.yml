@@ -1,0 +1,48 @@
+name: Verify package tokens
+
+# Every packageName / extraPackages token must exist in the Arch sync
+# DBs (core/extra/multilib: name, provides or group) or on the AUR, as
+# its source says (#15). Kept apart from validate.yml on purpose: this
+# job needs the network, and a mirror or AUR outage must never hold back
+# the redeploy dispatch there. Scheduled too, because packages die or
+# move upstream between content PRs.
+#
+# Exit 1 = a bad token or source mismatch; exit 2 = mirror/AUR could not
+# be reached (the step log starts with UNREACHABLE).
+
+on:
+  pull_request:
+    paths:
+      - "categories/**"
+      - "scripts/verify_tokens.py"
+      - "scripts/test_verify_tokens.py"
+      - ".github/workflows/verify-tokens.yml"
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 6 * * 1"  # Mondays 06:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-tokens:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Offline tests (no network)
+        run: python3 -B scripts/test_verify_tokens.py
+      - name: UTC date for the DB cache key
+        id: date
+        run: echo "today=$(date -u +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+      - name: Cache today's sync DBs
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/simplearch-verify
+          key: arch-sync-dbs-${{ steps.date.outputs.today }}
+      - name: Check every token against the sync DBs and the AUR
+        env:
+          # runner.temp is not available in job-level env, only in steps.
+          SIMPLEARCH_VERIFY_CACHE: ${{ runner.temp }}/simplearch-verify
+        run: python3 -B scripts/verify_tokens.py

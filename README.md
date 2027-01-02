@@ -48,6 +48,17 @@ simplearch.live, so `main` here is production content: keep it valid.
    `NN-<id>.json`, and every local file the guide references actually
    exists. CI runs the same check on every PR.
 
+   A second check, `python3 scripts/verify_tokens.py`, needs the network:
+   it confirms every `packageName` word and `extraPackages` entry exists
+   where its `source` says (Arch core/extra/multilib by name, provides or
+   group for `repo`; the AUR for `aur`). A package found only on the
+   other side fails as a source mismatch. It runs in CI on content PRs,
+   on pushes to `main` and weekly; exit 2 (log line `UNREACHABLE`) means
+   the mirror or the AUR could not be reached, not a bad token.
+   Selector-concept entries (installation modes, desktop architectures,
+   "no display manager") are skipped through `SELECTOR_CONCEPT_IDS` in
+   that script, kept in step with the app's `src/lib/installable.ts`.
+
 Not ready to open a PR? Use the issue forms instead — **Add software**,
 **Edit entry**, or **Request removal** — one operation per submission.
 New categories are maintainer design; propose one in an issue rather
